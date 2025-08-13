@@ -1,0 +1,48 @@
+Template Form
+HTML
+<form #myform="ngform" onsubmit="submit(myform)">
+  <input name="username" ngmodel required>
+  <input name="email" ngmodel required>
+  <button type="submit">submit</button>
+</form>
+
+Component.ts
+import {Component} from '@angular/core';
+
+@Component({
+  selector:'app-template-form',
+  templateUrl:'./app.component.html'
+})
+
+export class templatecomponent{
+  submit(myform){
+    console.log(myform.value);
+  }
+}
+
+Reactive form
+HTML
+<form [formGroup]="myform" onsubmit="submit()">
+  <input formControlName="username"/>
+  <input formControlName="email"/>
+  <button type="submit">submit</button>
+</form>
+
+Component.ts
+import {Component} from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+
+@Component({
+  selector:'app-template-form',
+  templateUrl:'./app.component.html'
+})
+
+export class templatecomponent{
+  myform = new FormGroup({
+    username : new FormControl('',Validators.required),
+    email : new FormControl('',[Validators.required,Validators.email])
+  })
+  submit(){
+    console.log(this.myform.value);
+  }
+}
